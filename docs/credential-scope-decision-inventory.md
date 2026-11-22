@@ -163,6 +163,7 @@ correctly), **exempt** (ADR 0006's exemptions), **open** (a scoped token passes 
 | `HopController::issue` | refused for any scoped token | named (02, C9) |
 | `RequireAdminRole` (`require.admin`) and `RoleReachabilityProbe` admin arm | `tenant.administer` (registered under `require.admin`) | named (05) |
 | `AuthorizeTenantProvisioning` Root arm | `tenant:provision` | named (05) |
+| `RequireSchemaRegistryAccess` (`require.schema:registry`, `:view`, `:store`, on both schema registry mounts) and its discovery probe | `require.schema.registry`: `schema.view`, `schema.store` or `tenant.administer`; `require.schema.view`: `schema.view` or `tenant.administer`; `require.schema.store`: `schema.store` or `tenant.administer` (the Admin/Root role stays the principal half; freeze and migrate stay `require.admin`) | named (14) |
 | `ChooserController` (the reader's own record) | `user.view`, `user.{id}.view` (routed through `UserPolicy::view`) | named (05) |
 | `RoleReachabilityProbe` root arm | `entitlement:os.operate` and `operator.access`, as `RequireRootRole` | named (07 Q1, app 2efe426) |
 | `RequireRootRole` (`require.root` → `entitlement:os.operate`, defined as `isRoot`) | `operator.access` (registered under `require.root`); the entitlement stays principal-only | named (07 Q1, app 2efe426) |
