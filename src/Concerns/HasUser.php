@@ -14,9 +14,15 @@ trait HasUser
     public static function bootHasUser(): void
     {
         static::saved(function (Model $model) {
+            $actor = auth()->user();
+
+            if (! $actor) {
+                return;
+            }
+
             $model->loadMissing('user');
-            if (! $model->user->first() && auth()->user()) {
-                $model->user()->sync([auth()->user()->id]);
+            if (! $model->user->first()) {
+                $model->user()->sync([$actor->id]);
             }
         });
     }
