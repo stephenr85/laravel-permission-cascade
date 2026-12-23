@@ -75,9 +75,9 @@ class FakeEntitlementResolver implements EntitlementResolver
 /**
  * The canonical set algebra a real resolver computes: plan-baseline ∪ grants − denies, deduped.
  *
- * @param array<int, string> $baseline
- * @param array<int, string> $grants
- * @param array<int, string> $denies
+ * @param  array<int, string>  $baseline
+ * @param  array<int, string>  $grants
+ * @param  array<int, string>  $denies
  * @return array<int, string>
  */
 function plan_algebra(array $baseline, array $grants, array $denies): array
